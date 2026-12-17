@@ -8,6 +8,12 @@ Code to run animal cognitive tests on reinforcement learning (RL) agents. Licens
 
 I would like to follow a workflow that makes it clear what is being coded and how the final program works. I'd like to plan, build, review, and commit blocks of changes. I would also like to keep a list of assumptions and main decisions we make along the way.
 
+### How we work: small blocks
+
+Code is built in blocks of one concept each (about 50–150 lines plus tests), following the loop in `docs/dev/README.md`: brief → my approval → build → walkthrough → my acceptance → one commit. The slash commands `/block-plan`, `/block-build`, `/block-review`, `/block-commit` and `/decision` carry out the steps. Do not write code for a block whose brief I haven't approved. Do not grow a block beyond its brief; add extra work to `docs/dev/ROADMAP.md` instead. Do not commit until I accept. Never decide a gate for me. Design decisions go in `docs/dev/DECISIONS.md`; assumptions go in `docs/dev/ASSUMPTIONS.md` as `proposed`, and only I mark them approved.
+
+Project status and the next blocks live in `docs/dev/ROADMAP.md`; keep that file, not this one or the workplan, up to date.
+
 ## Design goals
 
 This project will hold folders with different projects in each folder. Each project will be a different cognitive experiments with RL algorithms and environments. I would like to test and refine RL algorithms based on the theories and empirical results from animal behaviour and animal cognition trials.
@@ -18,8 +24,8 @@ I've placed two manuscripts that can be used for general knowledge about the typ
 
 ## Repository layout
 
-- `docs/workplan.md`: current work plan, split into build blocks. Mark a block's status when it is built and committed.
-- `docs/decisions.md`: decision (D) and assumption (A) log. Add an entry for every design choice made while building; mark replaced entries instead of deleting them.
+- `docs/workplan.md`: the research plan for project 1: question, experiment, predictions, and the milestones (its "build blocks").
+- `docs/dev/`: how the code is built. `README.md` (the block loop), `ROADMAP.md` (milestones, blocks, status), `DECISIONS.md` (D-numbers), `ASSUMPTIONS.md` (A-numbers), `blocks/` (one brief + walkthrough per block). Entries are never deleted; replaced ones are marked `superseded`.
 - `attractor_options/`: project 1, attractor-based options in TD-MPC2. Each project is a self-contained folder with its own `pyproject.toml`, conda environment and tests.
 - `manuscripts/`: unpublished drafts, git-ignored. Never commit them.
 
@@ -38,10 +44,10 @@ pytest tests/test_setup.py::test_seeding_is_reproducible  # one test
 ruff check . && ruff format --check .                    # lint
 ```
 
-From a non-interactive shell, prefix commands with `conda run -n attractor-options`.
+From a non-interactive shell, prefix commands with `conda run -n attractor-options`. On the Linux GPU server, if `conda` isn't on the PATH, use `/data/tyler/miniforge3/bin/conda`. Keep environments and caches on `/data` there, since the root disk is small.
 
 ## Conventions
 
-- Get devices from `attractor_options.utils.get_device`: "auto" picks CUDA, otherwise CPU. MPS fails on this Mac (torch 2.16 on macOS 14), so it is used only when asked for (D16).
+- Get devices from `attractor_options.utils.get_device`: "auto" picks CUDA, otherwise CPU. MPS fails on this Mac (torch 2.16 on macOS 14), so it is used only when asked for (D-016).
 - Seed through `set_seed` and draw randomness from the returned generator. Each seed is one individual in the experiment.
 - Training outputs go in `attractor_options/results/`, which is git-ignored.

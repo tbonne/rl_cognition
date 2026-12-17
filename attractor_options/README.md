@@ -3,7 +3,7 @@
 Does a persistent, attractor-based option state help a planning agent (TD-MPC2) hold a goal through small disturbances and let go when the goal is blocked?
 
 - Design, experiment and build blocks: [../docs/workplan.md](../docs/workplan.md)
-- Decisions and assumptions: [../docs/decisions.md](../docs/decisions.md)
+- How the code is built, roadmap, decisions and assumptions: [../docs/dev/](../docs/dev/)
 
 ## Setup
 

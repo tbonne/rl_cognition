@@ -1,7 +1,7 @@
 # Work plan 1: Attractor options in TD-MPC2
 
 Status: **draft for review, no code written yet**
-Decisions and assumptions are logged in [decisions.md](decisions.md) (D = decision, A = assumption).
+Decisions are logged in [dev/DECISIONS.md](dev/DECISIONS.md) (D-numbers) and assumptions in [dev/ASSUMPTIONS.md](dev/ASSUMPTIONS.md) (A-numbers). Build status is tracked in [dev/ROADMAP.md](dev/ROADMAP.md), where Block N below is milestone MN.
 
 ## 1. The question
 
@@ -76,10 +76,9 @@ The attractor must beat **both** the best fixed-k agent and the GRU on the hold/
 
 ## 4. Build blocks
 
-For each block I explain the approach, build it, show you the result, and commit once you approve. **Gate** means we stop and decide whether to continue.
+For each block I explain the approach, build it, show you the result, and commit once you approve. **Gate** means we stop and decide whether to continue. Each block below is a milestone in [dev/ROADMAP.md](dev/ROADMAP.md), split there into small build blocks that follow the loop in [dev/README.md](dev/README.md).
 
 ### Block 0: Project setup
-*Status: done (committed).*
 - Create `attractor_options/` with its own README, source, tests and configs, plus a conda environment.
 - Add the setup and test commands to `CLAUDE.md`.
 - **Done when:** one command installs the project and one runs the tests.

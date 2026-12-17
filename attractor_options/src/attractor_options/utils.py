@@ -29,7 +29,7 @@ def get_device(prefer: str = "auto") -> torch.device:
     ``prefer`` is "auto", "cpu", "mps" or "cuda". "auto" picks CUDA (the GPU
     server) if present, otherwise CPU. MPS is used only when asked for, because
     it is unreliable on some macOS versions and gives little speed-up for
-    networks this small (decision D16).
+    networks this small (decision D-016).
     """
     if prefer == "auto":
         return torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -46,7 +46,7 @@ def get_device(prefer: str = "auto") -> torch.device:
 def set_seed(seed: int) -> np.random.Generator:
     """Seed Python, NumPy and PyTorch, and return a NumPy generator.
 
-    Each training seed is treated as one individual in the experiment (A6), so
+    Each training seed is treated as one individual in the experiment (A-006), so
     runs must be reproducible from their seed. Code should draw randomness from
     the returned generator, not from the global NumPy state.
     """
