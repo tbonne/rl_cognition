@@ -1,0 +1,3 @@
+# Training outputs (checkpoints, logs, figures) are regenerated, not committed
+*
+!.gitignore

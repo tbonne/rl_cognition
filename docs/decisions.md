@@ -23,6 +23,8 @@ Status: **agreed** = settled in discussion; **proposed** = suggested in work pla
 | D13 | Each experiment gets its own top-level folder, starting with `attractor_options/` | Follows `CLAUDE.md`; shared code is split out only when a second project needs it | proposed |
 | D14 | The mouse is the reference animal (likely; can be revisited) | Tyler's choice. Mouse studies exist on both commitment and routes around barriers | agreed |
 | D15 | Manuscripts stay out of git | Unpublished drafts; the folder is in `.gitignore` | agreed |
+| D16 | Device "auto" means CUDA, otherwise CPU; MPS only when asked for | torch 2.16 reports MPS as available on macOS 14.6, but its kernels fail on first use. Small networks gain little from MPS anyway | agreed |
+| D17 | One conda environment per project (Python 3.11, miniforge arm64), with the package installed in editable mode | Keeps projects independent; the default `python3` here is an old x86 build | agreed |
 
 ## Assumptions
 

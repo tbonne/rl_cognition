@@ -79,6 +79,7 @@ The attractor must beat **both** the best fixed-k agent and the GRU on the hold/
 For each block I explain the approach, build it, show you the result, and commit once you approve. **Gate** means we stop and decide whether to continue.
 
 ### Block 0: Project setup
+*Status: done (committed).*
 - Create `attractor_options/` with its own README, source, tests and configs, plus a conda environment.
 - Add the setup and test commands to `CLAUDE.md`.
 - **Done when:** one command installs the project and one runs the tests.

@@ -1,0 +1,11 @@
+# Conda environment for the attractor_options project.
+# Create:  conda env create -f attractor_options/environment.yml
+# Update:  conda env update -f attractor_options/environment.yml --prune
+name: attractor-options
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -e .[dev]
