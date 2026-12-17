@@ -126,3 +126,27 @@ Entries D-001 to D-015 were first kept as a table in `docs/decisions.md` (D1–D
 - **Alternatives:** forking the official TD-MPC2 code.
 - **Why:** a small version is easier to follow, and runs on CPU when the shared GPU is busy. Any code adapted from the official code keeps its MIT notice.
 - **Block:** M2
+
+### D-021: The maze is a T-maze
+- **Date:** 2026-12-17
+- **Status:** agreed (lead, 2026-12-17, with the block 001 brief)
+- **Decision:** a start stem leading to a cross-bar, with a goal at each end of the cross-bar. Axis-aligned corridors one unit wide.
+- **Alternatives:** a Y-maze, where the arms split at an angle; an open arena with two goals.
+- **Why:** the T-maze is the standard rodent apparatus for spatial choice and deliberation at the choice point, and axis-aligned walls keep movement and barriers simple. An open arena has no clear choice point.
+- **Block:** 001
+
+### D-022: Movement has no momentum
+- **Date:** 2026-12-17
+- **Status:** agreed (lead, 2026-12-17, with the block 001 brief)
+- **Decision:** each step moves the agent by its action (capped at norm 1, times the speed) plus noise. No velocity is carried from one step to the next.
+- **Alternatives:** a point mass with momentum.
+- **Why:** inertia keeps an agent going the way it was going, a kind of commitment built into the body, which would confound the hold test.
+- **Block:** 001
+
+### D-023: A goal pays its value once, on arrival
+- **Date:** 2026-12-17
+- **Status:** agreed (lead, 2026-12-17, with the block 001 brief)
+- **Decision:** reaching a goal pays its value on that step; the agent then stays at the goal (D-012) and receives no further reward.
+- **Alternatives:** paying the value on every step spent at the goal; adding a cost per step.
+- **Why:** returns are easy to compare across agents (the value of the goal reached, discounted by arrival time), and the discount alone already rewards arriving sooner.
+- **Block:** 001

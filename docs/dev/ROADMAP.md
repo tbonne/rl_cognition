@@ -18,7 +18,7 @@ Goal: a 2D maze (start stem, choice point, two arms with goals of equal value) w
 
 | # | Block (draft) | Status | Notes |
 |---|---|---|---|
-| 001 | Maze environment: continuous movement with noise, adjustable goal values, fixed-length episodes (D-012), and a trajectory plot | todo | gymnasium interface. Low-dimensional observations |
+| 001 | Maze environment: continuous movement with noise, adjustable goal values, fixed-length episodes (D-012), and a trajectory plot | accepted (2026-12-17) | gymnasium interface. Low-dimensional observations. Brief and walkthrough: `blocks/001-maze.md` |
 | 002 | Disturbances: pushes and barriers, at random times in training and at set times in probes | todo | Barriers visible in the main version; the "seen only from nearby" version comes later. Training and probe timings kept apart (A-005) |
 | 003 | Scripted agents (always hold, always switch, ideal) and the probe tests and measures | todo | Free choice, push, block, brief block. Measures: switches after a push, steps to abandon a blocked goal. Done when the measures rank the scripted agents correctly |
 
@@ -30,7 +30,7 @@ Goal: a small PyTorch TD-MPC2 (D-020) that solves a standard control task and th
 |---|---|---|---|
 | 004 | World model: encoder, latent dynamics, reward head, Q ensemble, policy prior | todo | Follow the official code (D-020); keep its MIT notice on anything adapted |
 | 005 | Planner: MPPI over the latent model, with the warm start from the previous plan switchable | todo | The warm-start switch is needed for risk 1 in the workplan |
-| 006 | Training loop and replay buffer; check on a standard control task | todo | Pick the task in the brief (e.g. a gymnasium classic-control task) |
+| 006 | Training loop and replay buffer; check on a standard control task | todo | Pick the task in the brief (e.g. a gymnasium classic-control task). Exploration: a random policy never reaches a maze goal in 100 steps (block 001 review), so the brief must say how the agent first finds a reward (e.g. random starts in training, scripted episodes in the buffer) |
 | 007 | Train on the maze: 3 seeds, timing, probe results for agent A | todo | **Gate:** maze solved? does agent A dither (A-001)? can ~50 runs be afforded (A-007)? The GPU is currently in use by another user, so timings start on CPU |
 
 ## M3: Attractor module on its own
@@ -71,6 +71,7 @@ Coarse for now.
 
 From workplan section 7 and the secondary probe version:
 - Barriers seen only from nearby, so the agent must also remember them.
+- Egocentric observations (what the agent would sense from where it stands) instead of its position in the maze (A-009).
 - `c` as an explicit goal the agent works towards (perceptual control).
 - A reflective tier that deepens or flattens basins according to confidence.
 - Image observations, evolving `f`, multiple agents.
