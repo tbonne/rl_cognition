@@ -19,8 +19,8 @@ Goal: a 2D maze (start stem, choice point, two arms with goals of equal value) w
 | # | Block (draft) | Status | Notes |
 |---|---|---|---|
 | 001 | Maze environment: continuous movement with noise, adjustable goal values, fixed-length episodes (D-012), and a trajectory plot | accepted (2026-12-17) | gymnasium interface. Low-dimensional observations. Brief and walkthrough: `blocks/001-maze.md` |
-| 002 | Disturbances: pushes and barriers, at random times in training and at set times in probes | todo | Barriers visible in the main version; the "seen only from nearby" version comes later. Training and probe timings kept apart (A-005) |
-| 003 | Scripted agents (always hold, always switch, ideal) and the probe tests and measures | todo | Free choice, push, block, brief block. Measures: switches after a push, steps to abandon a blocked goal. Done when the measures rank the scripted agents correctly |
+| 002 | Disturbances: pushes and barriers, at random times in training and at set times in probes | accepted (2026-12-17) | Barriers seen from anywhere (D-025); sight-limited barriers are a later block. Training and probe timings kept apart (A-005). Brief: `blocks/002-disturbances.md` |
+| 003 | Scripted agents (always hold, always switch, ideal) and the probe tests and measures | todo | Free choice, push, block, brief block. Measures: switches after a push, steps to abandon a blocked goal. Done when the measures rank the scripted agents correctly. Also set the training onset range earlier (lead, at the 002 review: about steps 10–30, so disturbances land while a competent agent is still travelling) and the held-out probe onsets (A-011) |
 
 ## M2: Plain TD-MPC2 (agent A) — Gate
 
@@ -70,7 +70,7 @@ Coarse for now.
 ## Later
 
 From workplan section 7 and the secondary probe version:
-- Barriers seen only from nearby, so the agent must also remember them.
+- **Sight-limited barriers** (lead, 2026-12-17, at the block 002 brief): a barrier is seen only within a distance and with a clear line of sight, so the agent must also remember it. Becomes a numbered block after M1. Note from the 002 discussion: in a T-maze the whole cross-bar has a clear line of sight, so only a short sight distance changes anything; the flag then means "not seen" as well as "open", and when the agent learns of a block depends on where it is (Ott et al.).
 - Egocentric observations (what the agent would sense from where it stands) instead of its position in the maze (A-009).
 - `c` as an explicit goal the agent works towards (perceptual control).
 - A reflective tier that deepens or flattens basins according to confidence.

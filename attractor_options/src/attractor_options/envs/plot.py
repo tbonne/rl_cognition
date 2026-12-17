@@ -9,8 +9,8 @@ from matplotlib.patches import Circle, Rectangle
 from attractor_options.envs.maze import MazeConfig
 
 
-def plot_maze(config: MazeConfig, ax=None):
-    """Draw free space in white on grey, and the goals shaded by their value."""
+def plot_maze(config: MazeConfig, ax=None, barriers=(False, False)):
+    """Draw free space in white on grey, the goals shaded by value, and closed arms' barriers."""
     if ax is None:
         _, ax = plt.subplots(figsize=(6, 4))
     ax.set_facecolor("0.6")
@@ -21,7 +21,11 @@ def plot_maze(config: MazeConfig, ax=None):
         shade = plt.cm.Greens(0.3 + 0.6 * value / top)
         ax.add_patch(Circle((gx, gy), config.goal_radius, color=shade, alpha=0.6, zorder=1))
         ax.text(gx, gy, f"{value:g}", ha="center", va="center", fontsize=8, zorder=3)
-    x0, x1, _, _ = config.rectangles()[1]
+    x0, x1, y0, y1 = config.rectangles()[1]
+    for side, closed in enumerate(barriers):
+        if closed:
+            x = config.barrier_x if side == 1 else -config.barrier_x
+            ax.plot([x, x], [y0, y1], color="tab:red", lw=4, solid_capstyle="butt", zorder=3)
     pad = 0.3
     ax.set_xlim(x0 - pad, x1 + pad)
     ax.set_ylim(-pad, config.stem_length + config.width + pad)
@@ -31,12 +35,14 @@ def plot_maze(config: MazeConfig, ax=None):
     return ax
 
 
-def plot_trajectories(config: MazeConfig, trajectories, ax=None, labels=None):
+def plot_trajectories(
+    config: MazeConfig, trajectories, ax=None, labels=None, barriers=(False, False)
+):
     """Draw the maze and one line per path, with its start (o) and end (x) marked.
 
     ``trajectories`` is a list of arrays of shape (steps + 1, 2) in maze coordinates.
     """
-    ax = plot_maze(config, ax)
+    ax = plot_maze(config, ax, barriers)
     labels = labels if labels is not None else [None] * len(trajectories)
     for path, label in zip(trajectories, labels, strict=True):
         path = np.asarray(path)

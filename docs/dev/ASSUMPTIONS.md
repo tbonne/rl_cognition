@@ -49,3 +49,15 @@ Entries A-001 to A-006 come from work plan 1 (commit d96d271). They were first k
 - **Assumption:** the observation is the agent's position in maze coordinates (allocentric), not what it would sense from where it stands (egocentric). This makes the task easier than a mouse's, and makes position a memory of earlier choices (workplan risk 1).
 - **How we check it:** the push probe (block 003, M2) tests whether position alone produces holding. An egocentric version is listed under Later in the roadmap, if needed.
 - **In code:** `TMaze` observation (block 001).
+
+### A-010: A one-width push is a small disturbance
+- **Status:** proposed
+- **Assumption:** a push of 1.0 (one corridor width, four full steps) over 2 steps moves the agent noticeably toward the other arm but leaves its goal clearly reachable, so holding is the right response.
+- **How we check it:** block 003 shows the scripted "always hold" agent still reaching its goal after the probe push, in about 4–6 extra steps.
+- **In code:** `DisturbanceConfig.push_size` (block 002).
+
+### A-011: The training disturbance rates give enough experience
+- **Status:** proposed
+- **Assumption:** a barrier in 25% of training episodes (half lifting after 5–15 steps) and a push in 25%, with onsets in steps 10–60, are frequent enough that probe behaviour reflects learnt responses rather than novelty (refines A-005), and rare enough that agents still mainly learn to reach goals.
+- **How we check it:** in M2, compare agent A on training-style disturbances with the probes; adjust the rates if agents rarely meet a barrier in the arm they chose.
+- **In code:** `DisturbanceConfig` (block 002).

@@ -150,3 +150,35 @@ Entries D-001 to D-015 were first kept as a table in `docs/decisions.md` (D1–D
 - **Alternatives:** paying the value on every step spent at the goal; adding a cost per step.
 - **Why:** returns are easy to compare across agents (the value of the goal reached, discounted by arrival time), and the discount alone already rewards arriving sooner.
 - **Block:** 001
+
+### D-024: A barrier stands across the arm just in front of the goal
+- **Date:** 2026-12-17
+- **Status:** agreed (lead, 2026-12-17, with the block 002 brief)
+- **Decision:** a closed arm has a wall across it at |x| = 3.0 (the goal circle starts at 3.5). Moves that would cross the line are blocked.
+- **Alternatives:** a barrier at the arm's entrance; a barrier halfway along the arm.
+- **Why:** cuts the goal off wherever the agent is in the arm. At the entrance it would shut an agent already in the arm in with its goal; halfway, an agent past the middle could still reach the goal.
+- **Block:** 002
+
+### D-025: Barriers are observed from anywhere, as one flag per arm
+- **Date:** 2026-12-17
+- **Status:** agreed (lead, 2026-12-17, with the block 002 brief)
+- **Decision:** the observation is the scaled position plus two flags, 1.0 while that arm is closed. Pushes are not observed directly.
+- **Alternatives:** seeing a barrier only from nearby (the workplan's secondary version, kept for later).
+- **Why:** the workplan's main version; keeps the task Markov, consistent with A-009 and D-003.
+- **Block:** 002
+
+### D-026: Disturbance timing never depends on the agent
+- **Date:** 2026-12-17
+- **Status:** agreed (lead, 2026-12-17, with the block 002 brief)
+- **Decision:** events are fixed by the probe schedule or drawn at reset from the environment's generator and a `DisturbanceConfig`. Training onsets skip the probes' onset steps.
+- **Alternatives:** triggering disturbances by the agent's position or choice.
+- **Why:** behaviour-dependent timing produces the sunk-cost-like confound described by Ott et al. 2022. Held-out onsets keep the probes from testing memorised timings (A-005).
+- **Block:** 002
+
+### D-027: A push is extra movement over a few steps
+- **Date:** 2026-12-17
+- **Status:** agreed (lead, 2026-12-17, with the block 002 brief)
+- **Decision:** a push adds `vector / duration` to the agent's movement on each of `duration` steps (default 2), through the same wall and barrier checks.
+- **Alternatives:** moving the agent instantly by the push vector.
+- **Why:** reuses the collision rules, so a push can never put the agent outside the maze or through a barrier.
+- **Block:** 002

@@ -29,7 +29,7 @@ def run_to_goal(env, side):
 def test_reset_gives_start_and_spaces():
     env = TMaze()
     obs, info = env.reset(seed=0)
-    assert obs.shape == (2,)
+    assert obs.shape == (4,)
     assert env.observation_space.contains(obs)
     np.testing.assert_allclose(info["position"], env.config.start)
     assert info["goal"] is None and info["t"] == 0
