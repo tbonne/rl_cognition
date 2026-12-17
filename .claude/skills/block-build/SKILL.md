@@ -13,7 +13,7 @@ Build block $ARGUMENTS.
    - Follow the brief's signatures and design choices. If one turns out to be wrong or impossible, stop and explain before changing course.
    - Don't add work the brief doesn't ask for. Note extra ideas as new `todo` blocks in ROADMAP.md.
    - Follow CLAUDE.md: readable code, comments that explain *why*, devices from `get_device`, randomness from the generator `set_seed` returns, run outputs under `attractor_options/results/`.
-   - Code adapted from the official TD-MPC2 repository keeps its MIT notice (D-007).
+   - Code adapted from the official TD-MPC2 repository keeps its MIT notice (D-020).
    - Never put in an assumption that isn't in ASSUMPTIONS.md. If a new one comes up, add it as `proposed` and flag it.
 3. Write the tests from the brief's test plan in `attractor_options/tests/`. From `attractor_options/`, run `conda run -n attractor-options pytest`, then `ruff check .` and `ruff format --check .` the same way. All tests must pass, old ones included. A test over 10 s gets `@pytest.mark.slow`.
 4. Don't commit. Don't write the walkthrough yet.

@@ -89,11 +89,11 @@ For each block I explain the approach, build it, show you the result, and commit
 - **Done when:** the probe measures rank the scripted agents correctly. This checks the measures before any learning is involved.
 
 ### Block 2: Plain TD-MPC2 (agent A)
-- Write a small PyTorch version for low-dimensional observations, following the official code. It should run on CPU or GPU, so moving to the server needs only a config change.
+- Write a small PyTorch version for low-dimensional observations, following the official code. It should run on CPU or GPU, chosen by a config setting, since the server's GPU is shared and not always free.
 - Check it on a standard control task, then on the maze.
 - Time a full training run.
 - **Done when:** it solves both tasks reliably across 3 seeds.
-- **Gate:** is the maze solved, does agent A show any dithering to improve on, and can this Mac handle about 50 runs? If the runs are too slow, we move to the GPU server. If the maze is the problem, we change it.
+- **Gate:** is the maze solved, does agent A show any dithering to improve on, and can the server handle about 50 runs? If the runs are too slow, we make the agent or the training budget smaller. If the maze is the problem, we change it.
 
 ### Block 3: Attractor module on its own
 - Build `f` as a leaky Hopfield update and plot its landscape. No RL yet.

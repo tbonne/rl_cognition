@@ -31,7 +31,7 @@ I've placed two manuscripts that can be used for general knowledge about the typ
 
 ## Commands (attractor_options)
 
-The default `python3` on this machine is an old x86 Anaconda build. Always use the project's conda environment (miniforge, arm64).
+Work happens on the Linux GPU server (RTX 4090). Always use the project's conda environment, from miniforge installed at `/data/tyler/miniforge3`. Keep environments, caches and run outputs on `/data`: the root disk (which holds `/home`) is small and shared.
 
 ```bash
 conda env create -f attractor_options/environment.yml   # first time
@@ -44,10 +44,10 @@ pytest tests/test_setup.py::test_seeding_is_reproducible  # one test
 ruff check . && ruff format --check .                    # lint
 ```
 
-From a non-interactive shell, prefix commands with `conda run -n attractor-options`. On the Linux GPU server, if `conda` isn't on the PATH, use `/data/tyler/miniforge3/bin/conda`. Keep environments and caches on `/data` there, since the root disk is small.
+From a non-interactive shell, prefix commands with `conda run -n attractor-options`. If `conda` isn't on the PATH, use `/data/tyler/miniforge3/bin/conda`.
 
 ## Conventions
 
-- Get devices from `attractor_options.utils.get_device`: "auto" picks CUDA, otherwise CPU. MPS fails on this Mac (torch 2.16 on macOS 14), so it is used only when asked for (D-016).
+- Get devices from `attractor_options.utils.get_device`: "auto" picks CUDA, otherwise CPU (D-018). The GPU is shared with other users; when it is busy, run on CPU rather than working around another user's setup.
 - Seed through `set_seed` and draw randomness from the returned generator. Each seed is one individual in the experiment.
 - Training outputs go in `attractor_options/results/`, which is git-ignored.

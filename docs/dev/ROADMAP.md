@@ -10,7 +10,7 @@ Blocks under a milestone are **drafts** until planned: reorder, split, merge or 
 
 | # | Block | Status | Notes |
 |---|---|---|---|
-| 000 | Package, conda environment, device choice and seeding, tests and lint | accepted (2026-12-17) | Commit fd3c1f8, before the block process. Walkthrough written after the fact: `blocks/000-project-setup.md` |
+| 000 | Package, conda environment, device choice and seeding, tests and lint | accepted (2026-12-17) | Commit fd3c1f8, before the block process. Walkthrough written after the fact: `blocks/000-project-setup.md`. Updated 2026-12-17 for the move to the Linux server: MPS removed (D-018, D-019) |
 
 ## M1: Maze
 
@@ -24,14 +24,14 @@ Goal: a 2D maze (start stem, choice point, two arms with goals of equal value) w
 
 ## M2: Plain TD-MPC2 (agent A) — Gate
 
-Goal: a small PyTorch TD-MPC2 (D-007) that solves a standard control task and the maze across 3 seeds, with a timed training run.
+Goal: a small PyTorch TD-MPC2 (D-020) that solves a standard control task and the maze across 3 seeds, with a timed training run.
 
 | # | Block (draft) | Status | Notes |
 |---|---|---|---|
-| 004 | World model: encoder, latent dynamics, reward head, Q ensemble, policy prior | todo | Follow the official code; keep its MIT notice on anything adapted |
+| 004 | World model: encoder, latent dynamics, reward head, Q ensemble, policy prior | todo | Follow the official code (D-020); keep its MIT notice on anything adapted |
 | 005 | Planner: MPPI over the latent model, with the warm start from the previous plan switchable | todo | The warm-start switch is needed for risk 1 in the workplan |
 | 006 | Training loop and replay buffer; check on a standard control task | todo | Pick the task in the brief (e.g. a gymnasium classic-control task) |
-| 007 | Train on the maze: 3 seeds, timing, probe results for agent A | todo | **Gate:** maze solved? does agent A dither (A-001)? can ~50 runs be afforded (A-002)? The GPU is currently in use by another user, so timings start on CPU |
+| 007 | Train on the maze: 3 seeds, timing, probe results for agent A | todo | **Gate:** maze solved? does agent A dither (A-001)? can ~50 runs be afforded (A-007)? The GPU is currently in use by another user, so timings start on CPU |
 
 ## M3: Attractor module on its own
 

@@ -14,7 +14,7 @@ Entries A-001 to A-006 come from work plan 1 (commit d96d271). They were first k
 - **How we check it:** the M2 gate.
 
 ### A-002: About 50 training runs are feasible
-- **Status:** proposed
+- **Status:** superseded by A-007 (lead, 2026-12-17: work has moved to the server)
 - **Assumption:** about 50 training runs are feasible on an M1 Pro with 32 GB.
 - **How we check it:** timed in M2; the GPU server is the fallback.
 
@@ -37,3 +37,9 @@ Entries A-001 to A-006 come from work plan 1 (commit d96d271). They were first k
 - **Assumption:** each training seed can be treated as one individual, as in an animal study.
 - **How we check it:** fixed by the design; all statistics are computed across seeds.
 - **In code:** `set_seed` in `attractor_options/src/attractor_options/utils.py`.
+
+### A-007: About 50 training runs are feasible on the server
+- **Status:** proposed
+- **Assumption:** about 50 training runs (5 agents × 10 seeds) are feasible on the Linux server, on its RTX 4090 when free and on CPU otherwise.
+- **How we check it:** timed in M2 (block 007), on CPU if the GPU is still in use.
+- **Supersedes:** A-002.

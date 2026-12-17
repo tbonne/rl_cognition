@@ -4,7 +4,7 @@ import pytest
 import torch
 
 import attractor_options
-from attractor_options.utils import get_device, mps_works, set_seed
+from attractor_options.utils import get_device, set_seed
 
 
 def test_package_imports():
@@ -22,12 +22,9 @@ def test_device_cpu_always_available():
     assert get_device("cpu").type == "cpu"
 
 
-def test_mps_request_fails_clearly_when_unusable():
-    if mps_works():
-        assert get_device("mps").type == "mps"
-    else:
-        with pytest.raises(RuntimeError, match="MPS requested"):
-            get_device("mps")
+def test_unknown_device_is_rejected():
+    with pytest.raises(ValueError, match="unknown device"):
+        get_device("tpu")
 
 
 def test_seeding_is_reproducible():

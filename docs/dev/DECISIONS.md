@@ -4,7 +4,7 @@ Each entry has: date, decision, alternatives considered, reason, related milesto
 
 Status values: `agreed` (settled with the lead) · `proposed` (suggested by Claude, awaiting the lead) · `superseded`
 
-Entries D-001 to D-017 were first kept as a table in `docs/decisions.md` (D1–D17) and moved here on 2026-12-17 without changing their content. D-001 to D-015 come from work plan 1 (commit d96d271); D-016 and D-017 from block 000 (commit fd3c1f8).
+Entries D-001 to D-015 were first kept as a table in `docs/decisions.md` (D1–D15) and moved here on 2026-12-17 without changing their content; they come from work plan 1 (commit d96d271). D-007, D-016 and D-017 described an earlier setup and were deleted at the lead's request (2026-12-17) when work moved to the Linux server; D-018 to D-020 replace them.
 
 ---
 
@@ -50,13 +50,6 @@ Entries D-001 to D-017 were first kept as a table in `docs/decisions.md` (D1–D
 - **Status:** proposed
 - **Why:** separates attractor dynamics from memory in general. Without it, a win for the attractor could simply mean that any memory helps.
 - **Block:** M4
-
-### D-007: Write a small TD-MPC2 instead of forking the official code
-- **Date:** 2026-12-17
-- **Status:** agreed
-- **Alternatives:** forking the official TD-MPC2 code.
-- **Why:** the official code requires a GPU for training; a small version runs on the Mac and is easier to follow. Any code adapted from it keeps its MIT notice. We move to the GPU server when needed.
-- **Block:** M2
 
 ### D-008: Start with a Hopfield-style attractor
 - **Date:** 2026-12-17
@@ -111,17 +104,25 @@ Entries D-001 to D-017 were first kept as a table in `docs/decisions.md` (D1–D
 - **Why:** unpublished drafts; the folder is in `.gitignore`.
 - **Block:** all
 
-### D-016: Device "auto" means CUDA, otherwise CPU; MPS only when asked for
+### D-018: Work on the Linux GPU server; device "auto" means CUDA, otherwise CPU
 - **Date:** 2026-12-17
-- **Status:** agreed
-- **Alternatives:** using MPS whenever torch reports it available.
-- **Why:** torch 2.16 reports MPS as available on macOS 14.6, but its kernels fail on first use. Small networks gain little from MPS anyway.
+- **Status:** agreed (lead, 2026-12-17)
+- **Decision:** all work happens on the Linux server (RTX 4090). `get_device` accepts "auto", "cpu" and "cuda". While the shared GPU is in use by others, runs go on CPU; we don't work around another user's GPU setup.
+- **Alternatives:** also supporting Apple's MPS backend.
+- **Why:** the lead now works only on the server, so MPS code would be untested dead code.
 - **Block:** 000
 
-### D-017: One conda environment per project, with the package installed in editable mode
+### D-019: One conda environment per project, on /data
 - **Date:** 2026-12-17
-- **Status:** agreed
-- **Decision:** Python 3.11, miniforge arm64.
-- **Alternatives:** one shared environment for all projects.
-- **Why:** keeps projects independent; the default `python3` here is an old x86 build.
+- **Status:** agreed (lead, 2026-12-17)
+- **Decision:** Python 3.11 from miniforge (Linux x86_64) at `/data/tyler/miniforge3`, one environment per project, with the package installed in editable mode. pip's cache and temporary files also live on `/data` (set in `~/.bashrc`).
+- **Alternatives:** one shared environment; installing under the home folder.
+- **Why:** keeps projects independent. The root disk, which holds `/home`, is small and shared, and filled up when the environment was first installed there.
 - **Block:** 000
+
+### D-020: Write a small TD-MPC2 instead of forking the official code
+- **Date:** 2026-12-17
+- **Status:** agreed (lead, 2026-12-17)
+- **Alternatives:** forking the official TD-MPC2 code.
+- **Why:** a small version is easier to follow, and runs on CPU when the shared GPU is busy. Any code adapted from the official code keeps its MIT notice.
+- **Block:** M2
